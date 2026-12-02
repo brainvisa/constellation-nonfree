@@ -11,7 +11,7 @@ BRAINVISA_ADD_SIP_PYTHON_MODULE( constelsip
   SIP_INCLUDE "${CMAKE_BINARY_DIR}/${CONSTELLATION-NONFREE_RELATIVE_SIP_DIRECTORY}"
     "${AIMS-FREE_SIP_DIRECTORY}"
   SIP_INSTALL "${CONSTELLATION-NONFREE_RELATIVE_SIP_DIRECTORY}" )
-target_link_libraries( constelsip "${PYTHON_LIBRARY}" constellation pyaims )
+target_link_libraries( constelsip "${Python_LIBRARIES}" constellation pyaims )
 
 BRAINVISA_INSTALL( TARGETS constelsip
                    DESTINATION python/constel

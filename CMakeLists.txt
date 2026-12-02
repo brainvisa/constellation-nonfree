@@ -1,6 +1,7 @@
 cmake_minimum_required( VERSION 3.10 )
 BRAINVISA_PROJECT()
 
+cmake_policy( SET CMP0094 NEW )
 find_package( brainvisa-cmake REQUIRED )
 
 BRAINVISA_FIND_PACKAGE( aims-free REQUIRED )
@@ -8,8 +9,8 @@ math( EXPR result "${aims-free_VERSION_MINOR}+1" )
 BRAINVISA_DEPENDENCY( RUN DEPENDS "aims-free" RUN ">= ${aims-free_VERSION};<< ${aims-free_VERSION_MAJOR}.${result}" )
 BRAINVISA_DEPENDENCY( DEV DEPENDS "aims-free" DEV ">= ${aims-free_VERSION};<< ${aims-free_VERSION_MAJOR}.${result}" )
 
-find_package( python )
-if( PYTHON_FOUND )
+find_package( Python )
+if( Python_FOUND )
   find_package( SIP )
   find_package( Numpy )
   if( UMPY_FOUND AND SIP_FOUND )
@@ -34,7 +35,7 @@ add_definitions( "-DAIMSDATA_CLASS_NO_DEPREC_WARNING=1" )
 
 add_subdirectory( src/library )
 add_subdirectory( src/commands )
-if( SIP_FOUND AND PYTHON_FOUND AND NUMPY_FOUND AND SIP_FOUND )
+if( SIP_FOUND AND Python_FOUND AND NUMPY_FOUND AND SIP_FOUND )
   set( CONSTELLATION-NONFREE_RELATIVE_SIP_DIRECTORY
     "share/constellation-${${PROJECT_NAME}_VERSION_MAJOR}.${${PROJECT_NAME}_VERSION_MINOR}/sip" )
   add_subdirectory( src/sip )
